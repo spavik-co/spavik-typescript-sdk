@@ -57,7 +57,11 @@ See [RELEASING.md](RELEASING.md) for promotion from `dev` and package publicatio
 
 ## HTTP identity
 
-Requests authenticate with `X-Spavik-Api-Key`. `X-Spavik-Client-Name` is
+Requests authenticate with `Authorization: Bearer <key>`, the only credential
+header the SDK sends. The API still accepts `X-Spavik-Api-Key`, but two
+different keys in one request fail with `400 API_KEY_CONFLICT`
+(`SpavikAuthError`); the client takes no custom headers, so only a custom
+`fetch` could add a second one. `X-Spavik-Client-Name` is
 `spavik-sdk-javascript`, and `X-Spavik-Client-Version` is the installed SDK version.
 The application can customize its User-Agent with `new Spavik({ userAgent: "my-agent/1.0" })`;
 this does not change the SDK identity headers. Without that option, the

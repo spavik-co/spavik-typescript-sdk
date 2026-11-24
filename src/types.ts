@@ -59,7 +59,10 @@ export interface IdempotencyOptions {
 }
 
 export interface ClientOptions {
-  /** API key, prefix `sk-spv-api-`. Defaults to `SPAVIK_API_KEY`. */
+  /**
+   * API key, prefix `sk-spv-api-`. Defaults to `SPAVIK_API_KEY`. Sent as
+   * `Authorization: Bearer <key>`, the only credential header the SDK sends.
+   */
   apiKey?: string;
   /** Application User-Agent, e.g. "my-agent/1.0". Defaults to the SDK name/version. */
   userAgent?: string;

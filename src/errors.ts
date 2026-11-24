@@ -49,7 +49,11 @@ export class SpavikDataError extends SpavikError {}
  * uncertain mutation; a new SDK call generates a new key, so do not retry blindly.
  */
 export class SpavikTransportError extends SpavikError {}
-/** Missing, invalid, revoked or unauthorized API key. */
+/**
+ * Missing, invalid, revoked or unauthorized API key, or two different keys in
+ * one request (`API_KEY_CONFLICT`, possible only when a custom `fetch` adds a
+ * second credential header).
+ */
 export class SpavikAuthError extends SpavikError {}
 /** Insufficient credits for the requested operation. `usage()` reports what is left. */
 export class SpavikCreditsExhausted extends SpavikError {}

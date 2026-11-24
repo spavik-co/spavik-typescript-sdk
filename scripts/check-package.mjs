@@ -37,7 +37,8 @@ try {
       }
     });
     assert.equal((await client.usage()).credit_balance, 7);
-    assert.equal(calls[0].init.headers['X-Spavik-Api-Key'], 'sk-spv-api-fixture');
+    assert.equal(calls[0].init.headers.Authorization, 'Bearer sk-spv-api-fixture');
+    assert.equal(calls[0].init.headers['X-Spavik-Api-Key'], undefined);
     assert.equal(calls[0].url, 'https://fixture.invalid/v1/usage');
     const body = '{"type":"model.trained"}';
     const stamp = Math.floor(Date.now() / 1000);

@@ -109,7 +109,7 @@ accepted), a single row, CSV or JSON text, or a file path. `Date` values are
 sent as ISO 8601 strings. The package ships ESM and CommonJS builds, needs
 Node.js 22 or later, and bundles for browsers and edge runtimes that provide
 `fetch` and WebCrypto; there, pass the key explicitly with
-`new Spavik({ apiKey })`.
+`new Spavik({ apiKey })`. The key travels as `Authorization: Bearer <key>`.
 
 If you build with an AI agent, the same operations are available as tools from
 the [Spavik MCP server](https://spavik.co/mcp-integration), and a

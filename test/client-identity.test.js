@@ -12,8 +12,8 @@ test(`client identity and User-Agent ${userAgent ?? 'default'} survive retries`,
       assert.equal(headers.get('X-Spavik-Client-Name'), 'spavik-sdk-javascript');
       assert.equal(headers.get('X-Spavik-Client-Version'), VERSION);
       assert.equal(headers.get('User-Agent'), userAgent ?? `spavik-javascript/${VERSION}`);
-      assert.equal(headers.get('X-Spavik-Api-Key'), 'fixture-key');
-      assert.equal(headers.has('Authorization'), false);
+      assert.equal(headers.get('Authorization'), 'Bearer fixture-key');
+      assert.equal(headers.has('X-Spavik-Api-Key'), false);
       assert.equal(headers.has('X-API-Key'), false);
       calls += 1;
       return new Response(JSON.stringify(calls === 1 ? { message: 'UNAVAILABLE' } : { plan: 'free' }), {

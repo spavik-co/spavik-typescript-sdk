@@ -195,14 +195,16 @@ export class Transport {
 
   /** @internal */
   entetes(requete: Requete) {
-    // Les cles API passent exclusivement en X-Spavik-Api-Key ; Bearer est reserve aux JWT.
+    // La cle part en Authorization: Bearer, et seulement la : l'API accepte aussi
+    // X-Spavik-Api-Key, mais deux en-tetes risqueraient un 400 API_KEY_CONFLICT.
+    // Le SDK n'accepte pas d'en-tetes personnalises : rien ne peut en ajouter un second.
     const e: Record<string, string> = {
       Accept: 'application/json',
       'User-Agent': this.userAgent,
       'X-Spavik-Client-Name': 'spavik-sdk-javascript',
       'X-Spavik-Client-Version': VERSION,
     };
-    if (this.cleApi) e['X-Spavik-Api-Key'] = this.cleApi;
+    if (this.cleApi) e.Authorization = `Bearer ${this.cleApi}`;
     if (requete.corps !== undefined && requete.corps !== null) e['Content-Type'] = 'application/json';
     if (requete.idempotence) e['Idempotency-Key'] = requete.idempotence;
     return e;

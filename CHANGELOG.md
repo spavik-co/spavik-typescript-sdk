@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.3
+
+- The API key is sent as `Authorization: Bearer <key>`, the form the API now
+  documents first, and no longer as `X-Spavik-Api-Key`. A single credential
+  header per request, so the SDK never triggers `API_KEY_CONFLICT`. Requires an
+  API that accepts keys in `Authorization` (2026-11-22 or later).
+- `API_KEY_CONFLICT` (two different keys in one request, only possible when a
+  custom `fetch` adds a second header) maps to `SpavikAuthError` and is never
+  retried.
+
 ## 0.1.2
 
 - Documentation only: the README drops its production notes section and no

@@ -63,8 +63,8 @@ export class ApiSimulee {
       chemin, methode: options.method, entetes: options.headers || {}, corps, params: u.searchParams,
     });
 
-    const presentee = options.headers?.['X-Spavik-Api-Key'];
-    if (presentee !== CLE) {
+    const presentee = options.headers?.Authorization;
+    if (options.headers?.['X-Spavik-Api-Key'] !== undefined || presentee !== `Bearer ${CLE}`) {
       return erreur(401, 'API_KEY_INVALID');
     }
 

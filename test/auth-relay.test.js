@@ -27,8 +27,8 @@ for (const apiKey of ['sk-spv-admin-fixture', 'opaque-token']) {
       if (status === 200) assert.equal((await client.usage()).plan, 'free');
       else await assert.rejects(() => client.usage(), SpavikAuthError);
       assert.equal(calls.length, 1);
-      assert.equal(calls[0].headers['X-Spavik-Api-Key'], apiKey);
-      assert.equal(calls[0].headers.Authorization, undefined);
+      assert.equal(calls[0].headers.Authorization, `Bearer ${apiKey}`);
+      assert.equal(calls[0].headers['X-Spavik-Api-Key'], undefined);
     }));
   }
 }
@@ -56,8 +56,22 @@ test('public routes need no key', () => avecEnv('SPAVIK_API_KEY', undefined, asy
   assert.equal((await client.engines())[0].id, 'presage-2');
   assert.equal((await client.engineFamilies())[0].id, 'presage');
   assert.equal(calls.length, 2);
+  assert.equal(calls[0].headers.Authorization, undefined);
   assert.equal(calls[0].headers['X-Spavik-Api-Key'], undefined);
 }));
+
+test('API_KEY_CONFLICT is an authentication error, never retried', async () => {
+  let calls = 0;
+  const client = new Spavik({ apiKey: 'sk-spv-api-fixture', backoff: () => 0, fetch: async () => {
+    calls += 1;
+    return new Response(
+      JSON.stringify({ status: 'error', message: 'API_KEY_CONFLICT', messageDetail: 'Two different API keys were sent (Authorization and X-Spavik-Api-Key). Send a single key.' }),
+      { status: 400, headers: { 'content-type': 'application/json' } },
+    );
+  } });
+  await assert.rejects(() => client.usage(), (exc) => exc instanceof SpavikAuthError && exc.code === 'API_KEY_CONFLICT' && exc.status === 400);
+  assert.equal(calls, 1);
+});
 
 for (const code of ['TOKEN_INVALID', 'AUTH_REQUIRED']) {
   test(`${code} from the gateway is an authentication error`, async () => {
